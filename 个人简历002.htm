@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人简历 - 影视后期制作作品集</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E3A8A',
+            secondary: '#7B2CBF',
+            dark: '#000000',
+            light: '#F0F4FF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 磨砂玻璃背景通用类 */
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    /* 【极致透明磨砂玻璃文字边框】 */
+    .glass-text-border {
+      position: relative;
+      padding-bottom: 6px;
+    }
+    .glass-text-border::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: rgba(255,255,255,0.02); /* 最极致的透明 */
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 1px;
+    }
+
+    .particle-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transition: all 0.15s ease-out;
+    }
+
+    /* 磨砂玻璃卡片 */
+    .hover-card {
+      transition: all 0.4s ease;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+    .hover-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      border-color: rgba(30,58,138,0.3);
+    }
+
+    .btn-hover {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      z-index: 1;
+    }
+    .btn-hover::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, #1E3A8A, #7B2CBF);
+      z-index: -1;
+      transition: opacity 0.3s ease;
+    }
+    .btn-hover.outline {
+      background: transparent;
+      border: 1px solid #1E3A8A;
+      color: #1E3A8A;
+    }
+    .btn-hover.outline::after {
+      opacity: 0;
+    }
+    .btn-hover.outline:hover {
+      color: white;
+    }
+    .btn-hover.outline:hover::after {
+      opacity: 1;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .fade-up.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .nav-item.active {
+      color: #1E3A8A;
+      font-weight: 600;
+      text-shadow: 0 0 8px rgba(30,58,138,0.4);
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 1;
+    }
+
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    #typewriter {
+      font-size: 36px;
+      font-weight: bold;
+      color: white;
+      border-right: 3px solid white;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: blink 0.7s infinite step-end;
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white">
+<div id="loader">
+  <div id="typewriter"></div>
+</div>
+
+<div class="particle-bg" id="particleBg"></div>
+
+<header class="fixed w-full top-0 z-50 glass">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center content-layer">
+    <h1 class="text-xl font-bold text-primary">个人简历</h1>
+    <nav class="hidden md:flex gap-8 text-sm font-medium">
+      <a href="#home" class="nav-item hover:text-primary transition">首页</a>
+      <a href="#about" class="nav-item hover:text-primary transition">关于我</a>
+      <a href="#edu" class="nav-item hover:text-primary transition">教育背景</a>
+      <a href="#skills" class="nav-item hover:text-primary transition">专业技能</a>
+      <a href="#portfolio" class="nav-item hover:text-primary transition">作品集</a>
+      <a href="#contact" class="nav-item hover:text-primary transition">联系方式</a>
+    </nav>
+  </div>
+</header>
+
+<section id="home" class="pt-32 pb-20 min-h-screen flex items-center justify-center">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center fade-up content-layer">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
+        阿卜来提·努尔麦麦提
+      </h1>
+      <h2 class="text-xl md:text-2xl text-primary font-semibold mb-6">
+        影视后期剪辑 | 数字媒体艺术设计
+      </h2>
+      <p class="text-gray-300 text-lg leading-relaxed mb-8">
+        擅长插画、MG动画、平面设计、逐帧动画制作，熟练使用AE、PS、PR、AI等软件，工作细心、责任心强、具备良好团队合作能力。
+      </p>
+      <div class="flex gap-4 justify-center">
+        <a href="#portfolio" class="btn-hover text-white px-6 py-3 rounded-lg font-medium">查看作品集</a>
+        <a href="#contact" class="btn-hover outline px-6 py-3 rounded-lg font-medium">联系我</a>
+      </div>
+    </div>
+    <div class="flex justify-center">
+      <div class="w-64 h-64 rounded-full overflow-hidden shadow-xl hover-card border border-white/20">
+        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/38c79df8d3f0480fb438f44e4cf8d283.png" 
+             alt="头像" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-20">
+  <div class="max-w-6xl mx-auto px-6 fade-up content-layer">
+    <div class="mb-12 text-left">
+      <h2 class="text-3xl font-bold inline-block glass-text-border bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">关于我</h2>
+    </div>
+    <div class="p-8 rounded-2xl hover-card">
+      <p class="text-gray-300 text-lg leading-relaxed">
+        我是新疆师范高等专科学校数字媒体艺术设计专业学生，专注于影视后期、动画设计与平面视觉创作。
+        热爱设计与剪辑，具备扎实的软件操作能力与审美能力，对待工作认真负责，善于沟通，注重团队协作。
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="edu" class="py-20">
+  <div class="max-w-6xl mx-auto px-6 fade-up content-layer">
+    <div class="mb-12 text-left">
+      <h2 class="text-3xl font-bold inline-block glass-text-border bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">教育背景</h2>
+    </div>
+    <div class="p-8 rounded-2xl hover-card">
+      <h3 class="text-xl font-bold mb-2 text-white">新疆师范高等专科学校</h3>
+      <p class="text-primary font-medium mb-4">数字媒体艺术设计专业</p>
+      <ul class="text-gray-300 space-y-2">
+        <li>• 专业方向：影视后期、动画制作、平面设计</li>
+        <li>• 核心技能：插画、MG动画、逐帧动画、视频剪辑</li>
+        <li>• 软件能力：AE / PS / PR / AI / An</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="py-20">
+  <div class="max-w-6xl mx-auto px-6 fade-up content-layer">
+    <div class="mb-12 text-left">
+      <h2 class="text-3xl font-bold inline-block glass-text-border bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">专业技能</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl hover-card">
+        <i class="fa fa-film text-3xl text-primary mb-4"></i>
+        <h3 class="text-lg font-bold mb-2 text-white">影视后期</h3>
+        <p class="text-gray-300">AE特效、PR剪辑、视频调色、动画合成</p>
+      </div>
+      <div class="p-6 rounded-2xl hover-card">
+        <i class="fa fa-paint-brush text-3xl text-primary mb-4"></i>
+        <h3 class="text-lg font-bold mb-2 text-white">设计创作</h3>
+        <p class="text-gray-300">插画、平面设计、MG动画、逐帧动画</p>
+      </div>
+      <div class="p-6 rounded-2xl hover-card">
+        <i class="fa fa-cogs text-3xl text-primary mb-4"></i>
+        <h3 class="text-lg font-bold mb-2 text-white">软件能力</h3>
+        <p class="text-gray-300">AE / PS / PR / AI / An / 摄影基础</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="py-20">
+  <div class="max-w-6xl mx-auto px-6 fade-up content-layer">
+    <div class="mb-12 text-left">
+      <h2 class="text-3xl font-bold inline-block glass-text-border bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">影视后期制作作品集</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="rounded-2xl overflow-hidden shadow-sm hover-card">
+        <div class="h-56 bg-gradient-to-r from-primary/20 to-secondary/20 flex items-center justify-center">
+          <i class="fa fa-play-circle text-5xl text-white/80"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-white mb-2">MG动画宣传作品</h3>
+          <p class="text-gray-300 mb-4">使用AE制作动态图形动画，节奏流畅，视觉效果精致</p>
+          <div class="flex gap-2">
+            <span class="px-3 py-1 bg-primary/20 text-white text-xs rounded-full">After Effects</span>
+            <span class="px-3 py-1 bg-primary/20 text-white text-xs rounded-full">MG动画</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow-sm hover-card">
+        <div class="h-56 bg-gradient-to-r from-primary/20 to-secondary/20 flex items-center justify-center">
+          <i class="fa fa-video-camera text-5xl text-white/80"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-white mb-2">短视频剪辑与调色</h3>
+          <p class="text-gray-300 mb-4">使用PR完成视频剪辑、音频处理、色彩校正与风格调色</p>
+          <div class="flex gap-2">
+            <span class="px-3 py-1 bg-primary/20 text-white text-xs rounded-full">Premiere</span>
+            <span class="px-3 py-1 bg-primary/20 text-xs rounded-full">视频剪辑</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow-sm hover-card">
+        <div class="h-56 bg-gradient-to-r from-primary/20 to-secondary/20 flex items-center justify-center">
+          <i class="fa fa-picture-o text-5xl text-white/80"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-white mb-2">平面视觉设计</h3>
+          <p class="text-gray-300 mb-4">使用PS/AI完成海报、插画、视觉创意类平面设计作品</p>
+          <div class="flex gap-2">
+            <span class="px-3 py-1 bg-primary/20 text-white text-xs rounded-full">Photoshop</span>
+            <span class="px-3 py-1 bg-primary/20 text-xs rounded-full">插画</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden shadow-sm hover-card">
+        <div class="h-56 bg-gradient-to-r from-primary/20 to-secondary/20 flex items-center justify-center">
+          <i class="fa fa-film text-5xl text-white/80"></i>
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-white mb-2">逐帧动画创作</h3>
+          <p class="text-gray-300 mb-4">逐帧手绘动画制作，动作流畅，细节丰富，风格完整统一</p>
+          <div class="flex gap-2">
+            <span class="px-3 py-1 bg-primary/20 text-white text-xs rounded-full">Animate</span>
+            <span class="px-3 py-1 bg-primary/20 text-xs rounded-full">逐帧动画</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-20 pb-32">
+  <div class="max-w-6xl mx-auto px-6 fade-up content-layer">
+    <div class="mb-12 text-left">
+      <h2 class="text-3xl font-bold inline-block glass-text-border bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">联系方式</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="p-8 rounded-2xl hover-card">
+        <h3 class="text-xl font-bold mb-6 text-white">我的信息</h3>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4">
+            <i class="fa fa-phone text-primary text-xl"></i>
+            <span class="text-gray-300">18599489103</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <i class="fa fa-envelope text-primary text-xl"></i>
+            <span class="text-gray-300">2020246330@qq.com</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <i class="fa fa-graduation-cap text-primary text-xl"></i>
+            <span class="text-gray-300">新疆师范高等专科学校</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <i class="fa fa-briefcase text-primary text-xl"></i>
+            <span class="text-gray-300">求职意向：影视后期制作，影视后期视觉特效</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-8 rounded-2xl hover-card">
+        <h3 class="text-xl font-bold mb-6 text-white">个人优势</h3>
+        <ul class="space-y-2 text-gray-300">
+          <li>• 工作细心，有上进心</li>
+          <li>• 熟练掌握主流后期软件</li>
+          <li>• 具备原创设计与动画制作能力</li>
+          <li>• 团队合作能力强，能吃苦耐劳</li>
+          <li>• 热爱设计，学习能力强</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="py-6 text-center border-t border-white/10 glass content-layer">
+  <p class="text-sm text-gray-400">© 2025 个人简历 阿卜来提·努尔麦麦提 | 影视后期制作</p>
+</footer>
+
+<script>
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let isExploded = false;
+  
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  class Particle {
+    constructor() {
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+      const maxR = 130;
+      
+      const r = Math.random() * maxR;
+      const angle = Math.random() * Math.PI * 2;
+      
+      this.x = centerX + Math.cos(angle) * r;
+      this.y = centerY + Math.sin(angle) * r;
+      this.centerX = centerX;
+      this.centerY = centerY;
+      this.maxR = maxR;
+      this.size = Math.random() * 1.6 + 0.5;
+      
+      // 速度配置
+      this.normalSpeed = 0.04;     // 常态极慢速
+      this.explodeSpeed = 22;      // 扩散超快
+      this.normalDrift = 3;        // 常态慢漂移
+      this.explodeDrift = 28;      // 扩散超快漂移
+      
+      this.speed = this.normalSpeed;
+      this.driftSpeed = this.normalDrift;
+      
+      this.avoidSpeed = 5.2;
+      this.avoidRadius = 70;
+      this.color = this.getRandomColor();
+      this.state = 'fillCircle';
+      
+      this.element = document.createElement('div');
+      this.element.style.width = this.size + 'px';
+      this.element.style.height = this.size + 'px';
+      this.element.style.backgroundColor = this.color;
+      this.element.style.left = this.x + 'px';
+      this.element.style.top = this.y + 'px';
+      this.element.classList.add('particle');
+      document.getElementById('particleBg').appendChild(this.element);
+    }
+
+    getRandomColor() {
+      const colors = ['#1E3A8A', '#7B2CBF', '#00BFFF', '#9370DB', '#FF69B4', '#00FFFF'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // 扩散完成后恢复慢速
+    backToNormal() {
+      this.speed = this.normalSpeed;
+      this.driftSpeed = this.normalDrift;
+    }
+
+    update() {
+      if(this.state === 'fillCircle'){
+        const dx = this.x - mouseX;
+        const dy = this.y - mouseY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        
+        if (distance < this.avoidRadius) {
+          const angle = Math.atan2(dy, dx);
+          const avoidForce = (this.avoidRadius - distance) / this.avoidRadius;
+          this.x += Math.cos(angle) * this.avoidSpeed * avoidForce;
+          this.y += Math.sin(angle) * this.avoidSpeed * avoidForce;
+        } else {
+          this.x += (Math.random() - 0.5) * this.speed;
+          this.y += (Math.random() - 0.5) * this.speed;
+        }
+        
+        this.x = Math.max(0, Math.min(window.innerWidth, this.x));
+        this.y = Math.max(0, Math.min(window.innerHeight, this.y));
+        
+      } else {
+        const dx = this.x - mouseX;
+        const dy = this.y - mouseY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        const bigRadius = this.avoidRadius * 2;
+        
+        if (distance < bigRadius) {
+          const angle = Math.atan2(dy, dx);
+          const avoidForce = (bigRadius - distance) / bigRadius;
+          this.x += Math.cos(angle) * this.avoidSpeed * 2.2 * avoidForce;
+          this.y += Math.sin(angle) * this.avoidSpeed * 2.2 * avoidForce;
+        } else {
+          this.x += (Math.random() - 0.5) * this.driftSpeed;
+          this.y += (Math.random() - 0.5) * this.driftSpeed;
+        }
+        
+        if (this.x < 0 || this.x > window.innerWidth || this.y < 0 || this.y > window.innerHeight) {
+          this.x = window.innerWidth / 2 + (Math.random() - 0.5) * 200;
+          this.y = window.innerHeight / 2 + (Math.random() - 0.5) * 200;
+        }
+      }
+      
+      this.element.style.left = this.x + 'px';
+      this.element.style.top = this.y + 'px';
+    }
+
+    explode() {
+      this.state = 'explode';
+      this.speed = this.explodeSpeed;
+      this.driftSpeed = this.explodeDrift;
+    }
+  }
+
+  const particles = [];
+  function initParticles() {
+    for (let i = 0; i < 850; i++) {
+      particles.push(new Particle());
+    }
+  }
+
+  function animate() {
+    particles.forEach(p => p.update());
+    requestAnimationFrame(animate);
+  }
+
+  initParticles();
+  animate();
+
+  const text = "hello，我是阿卜";
+  const typewriter = document.getElementById("typewriter");
+  let index = 0;
+
+  function type() {
+    if (index < text.length) {
+      typewriter.innerHTML += text.charAt(index);
+      index++;
+      setTimeout(type, 160);
+    }
+  }
+
+  // 超快扩散
+  setTimeout(()=>{
+    particles.forEach(p=>p.explode());
+  },2800);
+
+  // 扩散完成 → 恢复慢速流动
+  setTimeout(()=>{
+    particles.forEach(p=>p.backToNormal());
+  },3800);
+
+  // 显示页面
+  setTimeout(()=>{
+    document.getElementById("loader").style.display = "none";
+    initScrollAnimation();
+  },4000);
+
+  window.onload = function () {
+    type();
+  };
+
+  function initScrollAnimation() {
+    const elements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+    elements.forEach(el => observer.observe(el));
+  }
+
+  const sections = document.querySelectorAll('section');
+  const navItems = document.querySelectorAll('.nav-item');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (scrollY >= sectionTop) current = section.getAttribute('id');
+    });
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      if (item.getAttribute('href').includes(current)) item.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
